@@ -61,6 +61,12 @@ and `log_pasted`. `verified` is required, and `trusted` is required unless
 ones it does not recognize (ignore them and keep reading). Chapter 7 gains the
 matching conformance requirements.
 
+* *`<preserve>`.* A header may hold `<preserve>` sections, one per product,
+named by `source`. Each attaches opaque content to dimensions, models and
+variables by name. Other software must keep that content when it rewrites the
+file, write current names for objects that have been renamed, and mark entries
+whose object it cannot find as `lost`.
+
 === Models and modules
 
 * *Submodels in separate files.* A module with a `url` always represents the

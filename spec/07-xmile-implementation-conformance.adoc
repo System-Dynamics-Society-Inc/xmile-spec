@@ -30,6 +30,8 @@ To conform to the XMILE base level, an implementation:
 
 * MUST NOT treat a standard element or attribute written under a vendor prefix as though it were the standard one (<<sec-vendor-extensions>>)
 
+* MUST, when rewriting a file, keep every `+<preserve>+` tag it does not write itself, with its content rewritten as equivalent XML, unchanged apart from the names and `+lost+` flags of the dimensions, models and variables it refers to (<<sec-preserve>>)
+
 * MUST include at least one `+<model>+` tag (<<sec-overall-structure>>)
 
 * MUST name models beyond the root model (<<sec-model-equation-xml-encoding>>)

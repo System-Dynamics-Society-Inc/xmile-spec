@@ -172,8 +172,13 @@
         <xs:element ref="product" minOccurs="0"/>
         <xs:element ref="contact" minOccurs="0"/>
         <xs:element ref="includes" minOccurs="0"/>
+        <xs:element ref="preserve" minOccurs="0" maxOccurs="unbounded"/>
       </xs:all>
     </xs:complexType>
+    <xs:unique name="unique_preserve_source">
+      <xs:selector xpath="preserve" xpathDefaultNamespace="##targetNamespace"/>
+      <xs:field xpath="@source"/>
+    </xs:unique>
   </xs:element>
 
   <xs:element name="image">
@@ -289,6 +294,45 @@
       </xs:simpleContent>
     </xs:complexType>
   </xs:element>
+
+  <xs:element name="preserve">
+    <xs:annotation>
+      <xs:documentation>
+        Information written by one product that other software MUST keep
+        when it rewrites the file, attached by name to dimensions, models
+        and variables. The content of each entry is opaque: any well-formed
+        XML, in any namespace or none, which is not validated.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dimension" type="preserve_entry_type"/>
+        <xs:element name="model" type="preserve_model_entry_type"/>
+        <xs:element name="variable" type="preserve_entry_type"/>
+      </xs:choice>
+      <xs:attribute name="source" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- A dimension or variable entry must name its object; a model entry
+  with no name (or an empty one) refers to the root model. -->
+  <xs:complexType name="preserve_entry_type" mixed="true" defaultAttributesApply="false">
+    <xs:sequence>
+      <xs:any namespace="##any" processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string" use="required"/>
+    <xs:attribute name="lost" type="xs:boolean" default="false"/>
+    <xs:anyAttribute namespace="##any" processContents="skip"/>
+  </xs:complexType>
+
+  <xs:complexType name="preserve_model_entry_type" mixed="true" defaultAttributesApply="false">
+    <xs:sequence>
+      <xs:any namespace="##any" processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string"/>
+    <xs:attribute name="lost" type="xs:boolean" default="false"/>
+    <xs:anyAttribute namespace="##any" processContents="skip"/>
+  </xs:complexType>
 
   <xs:element name="includes">
     <xs:annotation>

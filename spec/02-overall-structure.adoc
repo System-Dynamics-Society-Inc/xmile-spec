@@ -117,6 +117,8 @@ OPTIONAL sub-tags include:
 
 * Includes: `+<includes>+` section with a list of included files or URLs. This is specified in more detail in <<sec-includes>>.
 
+* Preserve: `+<preserve>+` sections, each with a list of information that is not part of the specification, but MUST be preserved intact when saving a model modified by conforming software. The content MUST be kept as equivalent XML with the exception of name changes to, or deletion of, the models, variables, and dimensions that are referenced. This is specified in more detail in <<sec-preserve>>.
+
 [[sec-xmile-options]]
 ==== XMILE Options
 
@@ -801,4 +803,43 @@ Software packages MUST process included files before simulation is started, and 
 
 * When an included file only contains `+<behavior>+` and/or `+<style>+` optionsfootnote:[This separation is necessary because an included file can contain behavior and style options specific to the models and macros in that file – and which should not override or be merged with those in the file that includes those models and macros, as they’re unrelated. Furthermore, the intent of including behavior and style information is so that vendors can create, and include in all their models, a file with all of their defaults when they differ from the XMILE defaults.], those `+<behavior>+` and `+<style>+` options in the included file will be merged into the default styles of the file including them. This allows behaviors and styles to be included from other files. When merging `+<behavior>+` and `+<style>+` options, any behaviors and styles specified in the file that included them will take priority. (This allows the file that included them to override styles specified in the included file).
 
-* `+<model>+` and `+<macro>+` tags in the included file will be merged into the file that includes them at the start of that file, in the order in which they appear in the list of included files. If there are name conflicts between `+<model>+` and `+<macro>+` tags in the included file and the primary model, the primary model will take priority. (This allows the primary model to overwrite submodels or macros specified in the included file).
+* `+<model>+` and `+<macro>+` tags in the included file will be merged into the file that includes them at the start of that file, in the order in which they appear in the list of included files. If there are name conflicts between `+<model>+` and `+<macro>+` tags in the included file and the primary model, the primary model will take priority. (This allows the primary model to overwrite submodels or macros specified in the included file)[[sec-preserve]]
+=== Preserve
+
+Software MAY write out content that MUST be preserved when an XMILE file is modified by other software that does not recognize the tags involved. The content is organized around dimensions, models, and variables. There can be multiple `+<preserve>+` tags in the `+<header>+`. Each MUST have a `+source+` attribute naming the software that wrote it, and no two `+<preserve>+` tags in a file can have the same source.
+
+The general format for a `+<preserve>+` tag is:
+
+[source,xml]
+----
+<header>
+  ...
+  <preserve source="application3">
+    <dimension name="dimension_name" lost="false">
+      <dimarbitrary1 attrib1="Anything for a dimension">
+        <dimarbitrary2>Content here</dimarbitrary2>
+      </dimarbitrary1>
+    </dimension>
+    <model name="Module 1" lost="false">
+      <arbitrary1 attrib1="Anything for a model">
+        <arbitrary2>Content here</arbitrary2>
+      </arbitrary1>
+    </model>
+    <variable name="Module 1.variable 1" lost="false">
+      <vararbitrary1 attrib1="Anything for a variable">
+        <vararbitrary2>Content here</vararbitrary2>
+      </vararbitrary1>
+    </variable>
+  </preserve>
+</header>
+----
+
+The content of `+<dimension>+`, `+<model>+`, and `+<variable>+` is opaque. It MAY be any well-formed XML, in any namespace or in none, and software other than the source MUST NOT validate or interpret it. Preserved content MUST declare any namespace it uses within itself, either on the `+<dimension>+`, `+<model>+`, or `+<variable>+` tag that holds it or inside its content, and MUST NOT depend on a namespace prefix declared outside that tag. Everything inside each `+<dimension>+`, `+<model>+`, and `+<variable>+`, and every attribute on those tags other than `+name+` and `+lost+`, MUST be rewritten as equivalent XML: the same elements in the same order, with the same attributes, attribute values, and text, each in the same namespace. Attribute order, namespace prefixes, character escaping, and whitespace that appears only between tags MAY differ. Only the `+name+` and `+lost+` values MAY change. Unprefixed elements inside these tags are therefore an exception to the rule in <<sec-vendor-extensions>> that unprefixed elements are those defined by this specification. The `+name+` attribute is REQUIRED on `+<dimension>+` and `+<variable>+`, and OPTIONAL on `+<model>+`. The `+lost+` attribute is OPTIONAL, with a default of false. Names MUST be matched as all identifiers are (<<sec-identifier-equivalences>>): without regard to case, with spaces and underscores treated as equal, and with any run of whitespace treated as one.
+
+`+<dimension>+` provides information relative to a dimension in the model. The name provided MUST be checked once all dimensions for the model have been created. If the dimension can't be found lost MUST be written as true and the name saved as it was entered. If lost is true then the name is simply retained as is and the software MUST NOT attempt to find the dimension. All remaining attributes and subtags are retained and rewritten as equivalent XML. If lost is false, and the identified dimension still exists the current name of the dimension MUST be written.
+
+`+<model>+` provides information relative to a model. If the name is blank the information will be attached to the root model. The name provided MUST be checked once all models (modules) have been created. If the model can't be found lost MUST be written as true and the name saved as it was entered. If lost is true then the name is simply retained as is and the software MUST NOT attempt to find the model. All remaining attributes and subtags are retained and rewritten as equivalent XML. If lost is false, and the identified model still exists the current name of the model MUST be written.
+
+`+<variable>+` provides information relative to a variable. The variable name MUST be module qualified. If there is no module the variable MUST be checked against the root model. The name provided MUST be checked once all variables have been created. If the variable can't be found lost MUST be written as true and the name saved as it was entered. If lost is true then the name is simply retained as is and the software MUST NOT attempt to find the variable. All remaining attributes and subtags are retained and rewritten as equivalent XML. If lost is false, and the identified variable still exists the current module qualified name of the variable MUST be written.
+
+When a file that includes other files (<<sec-includes>>) is saved, and those included files are retained, the `+<preserve>+` content from the included files MAY be written in the main file and left out of the included files. When this brings together `+<preserve>+` tags with the same source, they MUST be merged into a single `+<preserve>+` tag holding all of their entries.
