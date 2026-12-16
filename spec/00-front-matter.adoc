@@ -1,8 +1,8 @@
 XML Interchange Language for System Dynamics (XMILE) Version 1.2
 
-SDS Release Candidate 01
+SDS Release Candidate 02
 
-16 November 2026
+15 December 2026
 
 Specification URIs
 
@@ -26,15 +26,21 @@ Chair:
 
 Karim Chichakly (mailto:kchichakly@iseesystems.com[kchichakly@iseesystems.com]), http://www.iseesystems.com[isee systems inc.]
 
-Editors:
+Members:
 
-Karim Chichakly (mailto:kchichakly@iseesystems.com[kchichakly@iseesystems.com]), http://www.iseesystems.com[isee systems inc.]
+Karim Chichakly
 
-Robert Eberlein (mailto:bob@astutesd.com[bob@astutesd.com]), http://www.systemdynamics.org[System Dynamics Society, Inc.]
+Warren Farr
 
-Robert Powers (mailto:bobbypowers@gmail.com[bobbypowers@gmail.com]), Individual
+Bob Eberlein
 
-William Schoenberg (mailto:bschoenberg@iseesystems.com[bschoenberg@iseesystems.com]), http://www.iseesystems.com[isee systems inc.]
+Len Malczynski
+
+Billy Schoenberg
+
+Robert Ward
+
+Tom Fiddaman
 
 Additional artifacts:
 
@@ -78,7 +84,7 @@ When referencing this specification the following citation format should be used
 
 **pass:c[[xmile-v1.2\]]**
 
-__XML Interchange Language for System Dynamics (XMILE) Version 1.2__. Edited by Karim Chichakly, Robert Eberlein, Robert Powers, and William Schoenberg. 16 November 2026. SDS Release Candidate 01. https://xmile.systemdynamics.org/1.2/xmile-v1.2.html[https://xmile.systemdynamics.org/1.2/xmile-v1.2.html]. Latest version: https://xmile.systemdynamics.org[https://xmile.systemdynamics.org].
+__XML Interchange Language for System Dynamics (XMILE) Version 1.2__. SDS XMILE Technical Committee. 15 December 2026. SDS Release Candidate 02. https://xmile.systemdynamics.org/1.2/xmile-v1.2.html[https://xmile.systemdynamics.org/1.2/xmile-v1.2.html]. Latest version: https://xmile.systemdynamics.org[https://xmile.systemdynamics.org].
 
 Notices
 
